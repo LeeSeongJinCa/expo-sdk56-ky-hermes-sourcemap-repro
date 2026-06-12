@@ -1,0 +1,24 @@
+name: Reproduce Android Hermes sourcemap export failure
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.13.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.1
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run env
+      - name: Control export without sourcemap
+        run: pnpm run repro:pass
+      - name: Failing export with sourcemap
+        run: pnpm run repro:fail
